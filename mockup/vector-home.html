@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T54 VECTOR Home — blinds, device activity and lighting scenes on the plan of Maple House</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole smart home screen from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#120E0C}
+  #stage .vh{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+  /* the runner hovers with .li-hover, not :hover */
+  #stage .vh-nav-b.li-hover{background:rgba(255,248,240,.08);color:var(--ink)}
+  #stage .vh-preset.li-hover{border-color:rgba(255,196,130,.45);transform:translateY(-2px)}
+  #stage .vh-room[data-room="living"].li-hover .vh-floor{fill:rgba(255,184,102,.14)}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T54 VECTOR Home" data-url="veraetogrex-portfolio.github.io/vector-home">
+  <section class="vh" aria-label="VECTOR Home" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vh').vh;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const START = [560, 760];   // on the Home screen, below the plan; the hand comes back here so the last frame is the first
+// four screens, one gesture at a time, on the VECTOR grid (102 BPM, beats at 0.294 + n·0.588 s). Camera keys live in _reels/T54/reel.json.
+// the UI answers on the beat (the press lands 70 ms before it): living room 1.47 s · blinds 3.24–3.82 s · Activity 5.59 s · 19:00 at 8.53 s · Scenes 10.88 s · Reading 12.06 s · Evening 13.82 s · Home 15.0 s
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: START,
+  async demo(s) {
+    const t0 = performance.now();
+    app.intro(200);                                       // the devices on the plan light up one by one
+    await s.move(at('[data-plan="home"] .vh-room[data-room="living"] .vh-floor', -10, -20), 1300);
+    await s.until(t0, 1470 - 70);
+    await s.down(); await s.wait(70); await s.up();
+    app.go('rooms');                                      // the living room is an SVG node: the runner's element.click() does not reach it
+    const r = Stage.rect(document.querySelector('.vh-range'));
+    const x = v => r.x + 3 + (r.w - 6) * v / 100 - 9;     // the grip near the end of the fill
+    await s.move([x(25), r.cy], 1500);
+    await s.until(t0, 3240);
+    await s.down();
+    await s.tween(580, k => { s.cursor.set(x(25 + 50 * k), r.cy); app.blinds(25 + 50 * k); });   // drag 25 → 75 %, the plan follows
+    await s.up();
+    await s.until(t0, 4410);
+    await s.move(at('.vh-nav-b[data-go="activity"]', -40, 0), 1000);
+    await s.until(t0, 5590 - 70);
+    await s.click(null, { hold: 70 });                    // leaving Rooms without Apply closes the blinds preview (toast)
+    const lane = Stage.rect(document.querySelector('.vh-arow[data-row="living"] .vh-lane-t'));
+    const h19 = lane.x + lane.w * (19 - 14) / 24;
+    await s.move([h19 + 60, lane.cy + 120], 1600);
+    await s.until(t0, 7900);
+    await s.move([h19, lane.cy], 600);
+    await s.until(t0, 8530);
+    app.tip(true);                                        // 19:00 · Living room · 2 devices on
+    await s.move([h19, lane.cy + 5], 1000, { arc: 0 });   // the tooltip follows the hand: it stays on 19:00, only drifting down the lane
+    await s.until(t0, 9650);
+    app.tip(false);
+    await s.move(at('.vh-nav-b[data-go="scenes"]', -40, 0), 1150);
+    await s.until(t0, 10880 - 70);
+    await s.click(null, { hold: 70 });
+    await s.move(at('.vh-preset[data-scene="reading"]', 40, 0), 1000);
+    await s.until(t0, 12060 - 70);
+    await s.click(null, { hold: 70 });                    // a warm pool at the armchair
+    await s.move(at('.vh-preset[data-scene="evening"]', 40, 0), 900);
+    await s.until(t0, 13820 - 70);
+    await s.click(null, { hold: 70 });                    // soft living room, a warm glow in the bedroom
+    await s.move(at('.vh-nav-b[data-go="home"]', -40, 0), 900);
+    await s.until(t0, 15000 - 70);
+    await s.click(null, { hold: 70 });                    // Home as it began: nothing was applied
+    app.intro(450);
+    await s.move(START, 1300);
+    await s.until(t0, 16783);
+  },
+});
+</script>
+</body>
+</html>

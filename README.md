@@ -1,0 +1,34 @@
+# VECTOR Home
+
+**An interactive smart home dashboard. Adjust the blinds, inspect device activity, and preview lighting scenes.**
+
+![VECTOR Home preview](preview.gif)
+
+**Live demo:** [veraetogrex-portfolio.github.io/vector-home](https://veraetogrex-portfolio.github.io/vector-home/) · **Mockup:** [full-screen version](https://veraetogrex-portfolio.github.io/vector-home/mockup/vector-home.html)
+
+A smart home dashboard on smoked glass over the living room: the floor plan of the flat with its devices, a blinds slider that previews daylight in the room on the plan and in the window until it is applied, a 24-hour device timeline whose tooltip names what was on, and lighting scenes previewed on the same plan. Vanilla HTML/CSS/JS, zero dependencies.
+
+## Try it
+
+- The dashboard opens on Maple House, Thursday, December 3, 14:20: the floor plan of the flat with 7 devices, 6 of them online, and the living room blinds at 25% — daylight already falls through the window onto the plan.
+- Click the living room on the plan (or Tab to it and press Enter): Rooms opens with the living room outlined, and beside it the window with its blinds, the floor lamp, the temperature and the air purifier.
+- Drag the Blinds slider: the slats rise in the window and the strip of daylight widens across the living room on the plan, live. It is a preview — Apply keeps it, Cancel takes it back; arrow keys move it by 1%.
+- Leave Rooms without Apply: a note says the preview closed and the blinds stay where they were.
+- Activity shows the last 24 hours, one lane per device in each room. Hover the timeline: a marker and a tooltip follow your pointer and name the devices that were on — at 19:00 in the living room, the floor lamp and the air purifier.
+- Scenes: pick Daylight, Reading or Evening and the plan previews its light — even light everywhere, a warm pool at the armchair, or a soft living room with a warm glow by the bed — with the changes listed under the plan.
+
+## Use it
+
+Three files, no build step, no dependencies:
+
+```
+index.html   markup
+style.css    styles
+script.js    logic
+```
+
+Download the repo and open `index.html`, or copy the three files into your project.
+
+## License
+
+MIT
