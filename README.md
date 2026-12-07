@@ -17,6 +17,8 @@ One app, one repo. Each folder is a full copy of the dashboard with one more fea
 | Blinds, activity timeline, lighting scenes | [vector-home](https://veraetogrex-portfolio.github.io/vector-home/) | [root](./) |
 | Lighting groups: two lamps in two rooms on at once | [vector-home/lighting-groups](https://veraetogrex-portfolio.github.io/vector-home/lighting-groups/) | [`lighting-groups/`](lighting-groups/) |
 | Climate schedule: drag the heating start on a 30-minute scale | [vector-home/climate-schedule](https://veraetogrex-portfolio.github.io/vector-home/climate-schedule/) | [`climate-schedule/`](climate-schedule/) |
+| Robot vacuum: preview a kitchen clean on the plan, then its run report | [vector-home/kitchen-clean](https://veraetogrex-portfolio.github.io/vector-home/kitchen-clean/) | [`kitchen-clean/`](kitchen-clean/) |
+| Front door camera: replay the clip of a parcel left on the mat, then its event page | [vector-home/package-door](https://veraetogrex-portfolio.github.io/vector-home/package-door/) | [`package-door/`](package-door/) |
 
 ## Try it
 
