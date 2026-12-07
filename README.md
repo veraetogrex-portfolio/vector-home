@@ -8,6 +8,16 @@
 
 A smart home dashboard on smoked glass over the living room: the floor plan of the flat with its devices, a blinds slider that previews daylight in the room on the plan and in the window until it is applied, a 24-hour device timeline whose tooltip names what was on, and lighting scenes previewed on the same plan. Vanilla HTML/CSS/JS, zero dependencies.
 
+## All VECTOR Home screens
+
+One app, one repo. Each folder is a full copy of the dashboard with one more feature on top; Rooms, Activity and Scenes work in all of them.
+
+| Feature | Live demo | Code |
+|---|---|---|
+| Blinds, activity timeline, lighting scenes | [vector-home](https://veraetogrex-portfolio.github.io/vector-home/) | [root](./) |
+| Lighting groups: two lamps in two rooms on at once | [vector-home/lighting-groups](https://veraetogrex-portfolio.github.io/vector-home/lighting-groups/) | [`lighting-groups/`](lighting-groups/) |
+| Climate schedule: drag the heating start on a 30-minute scale | [vector-home/climate-schedule](https://veraetogrex-portfolio.github.io/vector-home/climate-schedule/) | [`climate-schedule/`](climate-schedule/) |
+
 ## Try it
 
 - The dashboard opens on Maple House, Thursday, December 3, 14:20: the floor plan of the flat with 7 devices, 6 of them online, and the living room blinds at 25% — daylight already falls through the window onto the plan.
