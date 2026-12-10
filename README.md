@@ -19,6 +19,7 @@ One app, one repo. Each folder is a full copy of the dashboard with one more fea
 | Climate schedule: drag the heating start on a 30-minute scale | [vector-home/climate-schedule](https://veraetogrex-portfolio.github.io/vector-home/climate-schedule/) | [`climate-schedule/`](climate-schedule/) |
 | Robot vacuum: preview a kitchen clean on the plan, then its run report | [vector-home/kitchen-clean](https://veraetogrex-portfolio.github.io/vector-home/kitchen-clean/) | [`kitchen-clean/`](kitchen-clean/) |
 | Front door camera: replay the clip of a parcel left on the mat, then its event page | [vector-home/package-door](https://veraetogrex-portfolio.github.io/vector-home/package-door/) | [`package-door/`](package-door/) |
+| Sound by room: move the playing track from the living room speaker to the kitchen and back, same position and queue | [vector-home/audio-rooms](https://veraetogrex-portfolio.github.io/vector-home/audio-rooms/) | [`audio-rooms/`](audio-rooms/) |
 
 ## Try it
 

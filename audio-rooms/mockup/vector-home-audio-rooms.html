@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T67 VECTOR Home — Sound by room: Late Coffee moves from the living room speaker to the kitchen and back</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole smart home screen from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#120E0C}
+  #stage .vh{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+  /* the runner hovers with .li-hover, not :hover */
+  #stage .vh-nav-b.li-hover{background:rgba(255,248,240,.08);color:var(--ink)}
+  #stage :is(.vh-ghost,.vh-crumbs button).li-hover{border-color:rgba(255,196,130,.5);color:var(--ink)}
+  #stage .vh-btn.li-hover{filter:brightness(1.06)}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T67 VECTOR Home — Sound by room" data-url="veraetogrex-portfolio.github.io/vector-home/audio-rooms">
+  <section class="vh" aria-label="VECTOR Home" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vh').vh;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 470], OUT_END = [-64, 236];   // in from the right edge, out past the sidebar: frame 0 and frames 635–652 have no cursor
+// four screens on the VECTOR grid: Move to Kitchen at frame 88 (the cover lands at 115), Audio at 194, Open player at 300,
+// Move to Living Room at 406, Home at 547; everything but the level bars still from 635 (frame 652 = frame 0).
+// The level bars and the track position count from frame 0 (app.clock): they repeat every 652 frames.
+// The UI answers on the click (the press lands 70 ms before it). Camera keys live in _reels/T67/reel.json.
+const F = f => f * 1000 / 60;
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts (Stage waits 60 ms, frame 0 at 100 ms): count frames from frame 0, 5 ms early
+    app.clock(t0);
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(53));
+    await s.move(at('.vh-movebtn', 30, 2), F(88) - F(53) - 70, { arc: .08 });
+    await s.click(null, { hold: 70 });                    // frame 88: the cover leaves the living room speaker, lands at the kitchen at 115
+    await s.move(at('.vh-movebtn', 96, 34), 520);         // just off the button: Playing in Kitchen reads above it
+    await s.until(t0, F(150));
+    await s.move(at('.vh-nav-b[data-go="audio"]', -20, 2), F(194) - F(150) - 80, { arc: .06 });
+    await s.until(t0, F(194) - 70);
+    await s.click(null, { hold: 70 });                    // frame 194: Audio, the kitchen plays at 26%
+    await s.until(t0, F(214));
+    await s.move(at('.vh-acard[data-sp="kitchen"] [data-go="player"]', 40, 2), F(300) - F(214) - 80, { arc: .06 });
+    await s.until(t0, F(300) - 70);
+    await s.click(null, { hold: 70 });                    // frame 300: Now playing, Output on Kitchen · 26%
+    await s.until(t0, F(306));
+    await s.move(at('.vh-orow[data-sp="living"] .vh-ghost', 30, 2), F(406) - F(306) - 80, { arc: .06 });   // one slow path over the player: no stop on the new screen
+    await s.until(t0, F(406) - 70);
+    await s.click(null, { hold: 70 });                    // frame 406: Output slides to Living Room · 35%, the position runs on
+    await s.until(t0, F(418));
+    await s.move(at('.vh-nav-b[data-go="home"]', -30, 2), F(547) - F(418) - 80, { arc: .05 });   // a slow pass to the sidebar while Living Room starts playing
+    await s.until(t0, F(547) - 70);
+    await s.click(null, { hold: 70 });                    // frame 547: Home, the cover is back at the living room speaker
+    await s.move(OUT_END, F(614) - F(547) - 80, { arc: .06 });   // out of the window by frame 614
+    s.cursor.hide();
+    await s.until(t0, F(653));
+  },
+});
+</script>
+</body>
+</html>
