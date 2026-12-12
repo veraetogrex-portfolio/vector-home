@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T72 VECTOR Home — Night Path: the floor lights lead from the bedroom to the bathroom</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole smart home screen from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#120E0C}
+  #stage .vh{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+  /* the runner hovers with .li-hover, not :hover */
+  #stage .vh-nav-b.li-hover{background:rgba(255,248,240,.08);color:var(--ink)}
+  #stage :is(.vh-ghost,.vh-crumbs button).li-hover{border-color:rgba(255,196,130,.5);color:var(--ink)}
+  #stage .vh-btn.li-hover{filter:brightness(1.06)}
+  #stage .vh-lrow.li-hover,#stage .vh-logrow.li-hover{background:rgba(255,248,240,.06)}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T72 VECTOR Home — Night Path" data-url="veraetogrex-portfolio.github.io/vector-home/night-path">
+  <section class="vh" aria-label="VECTOR Home" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vh').vh;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 300];   // in from the right edge and back out there: frame 0 and frames 778–795 have no cursor
+// four sections on the VECTOR grid: Preview walk at frame 88 (the walk counts its frames from the click), Check lights at 300,
+// Hall strip at 406, View run at 512, Hall motion at 618, Done at 724; still from 778 (frame 795 = frame 0).
+// The UI answers on the click (the press lands 70 ms before it). Camera keys live in _reels/T72/reel.json.
+const F = f => f * 1000 / 60;
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0, 5 ms early
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(53));
+    await s.move(at('[data-preview]', 40, 2), F(88) - F(53) - 70, { arc: .08 });
+    await s.until(t0, F(88) - 70);
+    await s.click(null, { hold: 70 });                    // frame 88: Automations, the walk starts from the bed
+    await s.move(at('.vh-steps', 168, 0), F(112) - F(90), { arc: .04 });   // off the steps at once: the hand waits on the column's right edge
+    await s.move(at('.vh-rules', 90, 40), F(250) - F(112), { arc: .05 });  // a slow pass down that edge, off the plan and the steps, while the light walks
+    await s.move(at('.vh-checkbtn', 30, 2), F(300) - F(250) - 70, { arc: .06 });
+    await s.until(t0, F(300) - 70);
+    await s.click(null, { hold: 70 });                    // frame 300: Lights, the bathroom still on at 16%
+    await s.until(t0, F(306));
+    await s.move(at('[data-light="hall"] .vh-lrow', 110, 2), F(406) - F(306) - 70, { arc: .05 });   // on the row's state, clear of the detail that opens under its name
+    await s.until(t0, F(406) - 70);
+    await s.click(null, { hold: 70 });                    // frame 406: Hall strip — 12% during Night Path, the strip on the plan
+    await s.until(t0, F(418));
+    await s.move(at('[data-light="hall"] .vh-ldetail', 120, 40), F(468) - F(418), { arc: .03 });   // down the right side under the text
+    await s.move(at('[data-light="hall"] [data-go="activity"]', 20, 2), F(512) - F(468) - 70, { arc: .04 });
+    await s.until(t0, F(512) - 70);
+    await s.click(null, { hold: 70 });                    // frame 512: Activity, Night Path · Preview
+    await s.until(t0, F(518));
+    await s.move(at('[data-log="hall"]', 30, 2), F(618) - F(518) - 70, { arc: .05 });
+    await s.until(t0, F(618) - 70);
+    await s.click(null, { hold: 70 });                    // frame 618: Hall motion — its stretch of the plan, Hall · 12%
+    await s.until(t0, F(630));
+    await s.move(at('.vh-run .vh-gmeta', 150, -48), F(676) - F(630), { arc: .03 });   // down the right edge, clear of the row and the total
+    await s.move(at('[data-done]', 30, 2), F(724) - F(676) - 70, { arc: .04 });
+    await s.until(t0, F(724) - 70);
+    await s.click(null, { hold: 70 });                    // frame 724: Done — Home as it was
+    await s.move(OUT_IN, F(776) - F(724) - 30, { arc: .06 });   // out of the window by frame 776
+    s.cursor.hide();
+    await s.until(t0, F(796));
+  },
+});
+</script>
+</body>
+</html>
