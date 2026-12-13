@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T73 VECTOR Home — Solar Shift: tomorrow's dishwasher moves under the solar peak of the roof</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole smart home screen from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#120E0C}
+  #stage .vh{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+  /* the runner hovers with .li-hover, not :hover */
+  #stage .vh-nav-b.li-hover{background:rgba(255,248,240,.08);color:var(--ink)}
+  #stage :is(.vh-ghost,.vh-crumbs button).li-hover{border-color:rgba(255,196,130,.5);color:var(--ink)}
+  #stage .vh-btn.li-hover{filter:brightness(1.06)}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T73 VECTOR Home — Solar Shift" data-url="veraetogrex-portfolio.github.io/vector-home/solar-shift">
+  <section class="vh" aria-label="VECTOR Home" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vh').vh;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 300];   // in from the right edge and back out there: frame 0 and frames 741–758 have no cursor
+// four sections on the VECTOR grid: Preview 13:00 at frame 88 (the tile counts its frames from the click), Open planner at 194,
+// Compare sources at 371 (the pulse counts from the section opening), Open dishwasher at 547, Done at 688; still from 741 (frame 758 = frame 0).
+// The UI answers on the click (the press lands 70 ms before it). Camera keys live in _reels/T73/reel.json.
+const F = f => f * 1000 / 60;
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0, 5 ms early
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(53));
+    await s.move(at('[data-preview]', 30, 4), F(88) - F(53) - 70, { arc: .08 });
+    await s.until(t0, F(88) - 70);
+    await s.click(null, { hold: 70 });                    // frame 88: the dishwasher leaves 19:00 for the solar peak
+    await s.until(t0, F(128));
+    await s.move(at('.vh-openplan', 20, 2), F(194) - F(128) - 70, { arc: .06 });   // up to Open planner while the camera pulls out from 159
+    await s.until(t0, F(194) - 70);
+    await s.click(null, { hold: 70 });                    // frame 194: Planner, the whole day
+    await s.until(t0, F(204));
+    await s.move(at('[data-hlhour]', 0, -150), F(252) - F(204), { arc: .05 });   // to the top of the selected hour
+    await s.move(at('[data-hlhour]', 0, 40), F(316) - F(252), { arc: 0, ease: Stage.ease.inOut });   // down along 13:00–14:00, past the bar the wash takes
+    await s.move(at('.vh-cmpbtn', 30, 2), F(371) - F(316) - 70, { arc: .06 });
+    await s.until(t0, F(371) - 70);
+    await s.click(null, { hold: 70 });                    // frame 371: Energy, the section of the house; the pulse leaves the roof at 401
+    await s.until(t0, F(381));
+    await s.move(at('.vh-kitchen-room', -36, -26), F(441) - F(381), { arc: .06 });   // onto the kitchen: the end of the route lights up
+    await s.until(t0, F(456));
+    await s.move(at('.vh-openbtn', 30, 2), F(547) - F(456) - 70, { arc: .05 });
+    await s.until(t0, F(547) - 70);
+    await s.click(null, { hold: 70 });                    // frame 547: Devices, the dishwasher with Quick wash · 13:00 · Solar
+    await s.until(t0, F(557));
+    await s.move(at('.vh-next-main', 120, 30), F(612) - F(557), { arc: .05 });   // past the result, clear of its text
+    await s.move(at('[data-done]', 30, 2), F(688) - F(612) - 70, { arc: .04 });
+    await s.until(t0, F(688) - 70);
+    await s.click(null, { hold: 70 });                    // frame 688: Done — Home as it was, the wash back at 19:00
+    await s.move(OUT_IN, F(739) - F(688) - 30, { arc: .06 });   // out of the window by frame 739
+    s.cursor.hide();
+    await s.until(t0, F(759));
+  },
+});
+</script>
+</body>
+</html>

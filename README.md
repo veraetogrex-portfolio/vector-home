@@ -21,6 +21,7 @@ One app, one repo. Each folder is a full copy of the dashboard with one more fea
 | Front door camera: replay the clip of a parcel left on the mat, then its event page | [vector-home/package-door](https://veraetogrex-portfolio.github.io/vector-home/package-door/) | [`package-door/`](package-door/) |
 | Sound by room: move the playing track from the living room speaker to the kitchen and back, same position and queue | [vector-home/audio-rooms](https://veraetogrex-portfolio.github.io/vector-home/audio-rooms/) | [`audio-rooms/`](audio-rooms/) |
 | Night Path: preview the walk from the bedroom to the bathroom — floor lights turn on ahead and go dark behind, each sensor linked to its zone | [vector-home/night-path](https://veraetogrex-portfolio.github.io/vector-home/night-path/) | [`night-path/`](night-path/) |
+| Solar Shift: preview tomorrow's dishwasher cycle under the solar peak — the card moves from 19:00 to 13:00, the planner shows the spare solar it takes and a section of the house draws the route from the roof to the kitchen | [vector-home/solar-shift](https://veraetogrex-portfolio.github.io/vector-home/solar-shift/) | [`solar-shift/`](solar-shift/) |
 
 ## Try it
 
