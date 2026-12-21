@@ -10,7 +10,7 @@ A smart home dashboard on smoked glass over the living room: the floor plan of t
 
 ## All VECTOR Home screens
 
-One app, one repo. Each folder is a full copy of the dashboard with one more feature on top; Rooms, Activity and Scenes work in all of them.
+One app, one repo. Each folder is a full copy of the dashboard with one more feature on top; Rooms, Activity and Scenes work in all of them. `inventory/` is the app's My Stuff section on its own: the things you own with their receipts and warranty cards.
 
 | Feature | Live demo | Code |
 |---|---|---|
@@ -22,6 +22,7 @@ One app, one repo. Each folder is a full copy of the dashboard with one more fea
 | Sound by room: move the playing track from the living room speaker to the kitchen and back, same position and queue | [vector-home/audio-rooms](https://veraetogrex-portfolio.github.io/vector-home/audio-rooms/) | [`audio-rooms/`](audio-rooms/) |
 | Night Path: preview the walk from the bedroom to the bathroom — floor lights turn on ahead and go dark behind, each sensor linked to its zone | [vector-home/night-path](https://veraetogrex-portfolio.github.io/vector-home/night-path/) | [`night-path/`](night-path/) |
 | Solar Shift: preview tomorrow's dishwasher cycle under the solar peak — the card moves from 19:00 to 13:00, the planner shows the spare solar it takes and a section of the house draws the route from the roof to the kitchen | [vector-home/solar-shift](https://veraetogrex-portfolio.github.io/vector-home/solar-shift/) | [`solar-shift/`](solar-shift/) |
+| My Stuff: type 85 mm and the grid of 24 items gives way to one lens with its receipt, warranty date and place; on the item page open the store receipt with the lens line marked and the warranty card whose date lights the item's warranty row; Build service card puts the photo, model and serial, receipt, warranty card and the date onto one PDF sheet | [vector-home/inventory](https://veraetogrex-portfolio.github.io/vector-home/inventory/) | [`inventory/`](inventory/) |
 
 ## Try it
 
