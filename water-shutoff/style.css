@@ -1,0 +1,370 @@
+/* VECTOR Home T90 — Maple House water: charcoal panels on warm dark brown, light plan outlines, amber for statuses and the leak, cold blue only for water.
+   Every artboard and the component link it. */
+.wl {
+  --bg: #120E0C; --s1: #18130F; --s2: #1F1A16; --s3: #28221D; --well: #0E0B09;
+  --ink: #F7F3EE; --ink-2: #D3CAC0; --ink-3: #9C9289; --line: rgba(255, 238, 220, .09); --wall: #E9E1D6;
+  --amber: #FFB866; --amber-soft: rgba(255, 184, 102, .16); --amber-ink: #2B1707; --green: #74DDA8;
+  --water: #6CC4FF; --dry: #6E655D;
+  position: relative; width: 1440px; height: 900px; overflow: clip; flex: none;
+  color: var(--ink); font-family: Geist, system-ui, sans-serif; font-size: 14px;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+:where(.wl) :where(*) { box-sizing: border-box; }
+:where(.wl) :where(h1, h2, h3, p, ul, ol, dl, dd, dt, figure) { margin: 0; padding: 0; }
+:where(.wl) :where(ul, ol) { list-style: none; }
+:where(.wl) :where(button, input) { font: inherit; color: inherit; }
+:where(.wl) :where(button) { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+.wl b { font-weight: 600; }
+.wl i, .wl em, .wl s { font-style: normal; text-decoration: none; }
+.wl a { text-decoration: none; color: inherit; }
+.wl svg { flex: none; }
+.wl time, .wl-mono { font-family: "Geist Mono", ui-monospace, monospace; font-weight: 500; }
+.wl-num { font-family: "Geist Mono", ui-monospace, monospace; font-weight: 500; letter-spacing: -.02em; }
+.wl h2 { font-family: "Chakra Petch", Geist, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .01em; }
+.wl :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* smoked glass of Night Path: the night living room shows through; one blur on the shell, each pane a lighter sheet with its own rim and top highlight */
+.wl-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: saturate(1.05) brightness(.92); }
+.wl-tint { position: absolute; inset: 0; background: radial-gradient(520px 520px at 8% 12%, rgba(14, 10, 9, .40), rgba(14, 10, 9, 0)), linear-gradient(90deg, rgba(14, 10, 9, .34) 0%, rgba(14, 10, 9, .16) 30%, rgba(14, 10, 9, .18) 62%, rgba(14, 10, 9, .36) 100%), linear-gradient(0deg, rgba(14, 10, 9, .36), rgba(14, 10, 9, 0) 50%); }
+.wl-shell { position: absolute; left: 20px; top: 20px; width: 1400px; height: 860px; display: grid; grid-template-columns: 212px 1fr; border-radius: 26px; overflow: clip;
+  background: linear-gradient(155deg, rgba(255, 246, 236, .15), rgba(255, 246, 236, .04) 32%, rgba(255, 246, 236, 0) 60%), rgba(22, 17, 15, .18);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 236, 214, .28);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .32), inset 1px 0 0 rgba(255, 255, 255, .08); }
+/* a short gleam along the top rim of the glass */
+.wl-shell::after { content: ""; position: absolute; left: 140px; top: 0; width: 520px; height: 1.5px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 250, 240, .9) 45%, rgba(255, 250, 240, .9) 55%, rgba(255, 255, 255, 0)); box-shadow: 0 0 10px rgba(255, 236, 210, .55); }
+/* dense backings where readings sit over the photo: the valve, the chart, the sensor list */
+.wl-card.wl-valve-card, .wl-card.wl-use, .wl-card.wl-slist { background: linear-gradient(160deg, rgba(255, 248, 240, .07), rgba(255, 248, 240, 0) 50%), rgba(20, 15, 13, .76); }
+.wl-card.wl-plan-card { background: linear-gradient(160deg, rgba(255, 248, 240, .08), rgba(255, 248, 240, 0) 50%), rgba(20, 15, 13, .52); }
+
+/* sidebar */
+.wl-side { display: flex; flex-direction: column; gap: 18px; padding: 22px 14px 16px; border-right: 1px solid var(--line); min-height: 0; }
+.wl-brand { display: flex; align-items: center; gap: 11px; padding: 0 6px 6px; }
+.wl-brand > span:last-child { display: flex; flex-direction: column; line-height: 1.15; }
+.wl-brand b { font-family: "Chakra Petch", Geist, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .14em; }
+.wl-brand i { font-size: 12.5px; color: var(--ink-3); }
+.wl-logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: var(--amber-ink); background: var(--amber); }
+.wl-nav { display: flex; flex-direction: column; gap: 3px; }
+.wl-nav-b { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: var(--ink-2); font-size: 15px; font-weight: 500; }
+.wl-nav-b span { flex: 1; }
+.wl-nav-b em { font-size: 12px; color: var(--ink-3); }
+.wl-nav-b em.is-alert { display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 10px; font-weight: 600; color: var(--amber-ink); background: var(--amber); }
+.wl-nav-b[aria-current="page"] { color: var(--ink); background: rgba(255, 248, 240, .10); box-shadow: inset 0 0 0 1px rgba(255, 184, 102, .34); }
+.wl-nav-b[aria-current="page"] svg { color: var(--amber); }
+.wl-side-sec { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; }
+.wl-side-h { padding: 0 12px 6px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.wl-quick { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13.5px; color: var(--ink-2); }
+.wl-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.wl-members { display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--ink-2); }
+.wl-members img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--s1); }
+.wl-members img + img { margin-left: -8px; }
+.wl-members span { margin-left: 10px; }
+
+/* top bar */
+.wl-main { display: grid; grid-template-rows: 72px 1fr; min-width: 0; min-height: 0; }
+.wl-top { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.wl-house { display: flex; align-items: center; gap: 11px; }
+.wl-house-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--s3); color: var(--ink-2); }
+.wl-house > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
+.wl-house b { font-family: "Chakra Petch", Geist, sans-serif; font-size: 17px; }
+.wl-house i { font-size: 12px; color: var(--ink-3); }
+.wl-chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 16px; font-size: 13px; color: var(--ink-2); background: var(--s2); border: 1px solid var(--line); }
+.wl-chip.is-leak { color: var(--amber); background: var(--amber-soft); border-color: rgba(255, 184, 102, .3); }
+.wl-chip.is-closed svg { color: var(--ink-2); }
+.wl-search { display: inline-flex; align-items: center; gap: 9px; width: 236px; height: 38px; margin-left: auto; padding: 0 12px; border-radius: 11px; font-size: 13.5px; color: var(--ink-2); background: rgba(14, 10, 9, .28); border: 1px solid rgba(255, 236, 214, .14); }
+.wl-weather, .wl-time { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+.wl-bell { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--s2); border: 1px solid var(--line); color: var(--ink-2); }
+.wl-bell i { position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.wl-me { display: flex; align-items: center; gap: 10px; }
+.wl-ava { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.wl-me > span { display: flex; flex-direction: column; line-height: 1.2; }
+.wl-me b { font-size: 14px; }
+.wl-me i { font-size: 12px; color: var(--ink-3); }
+
+.wl-view { padding: 16px 20px 16px; min-height: 0; }
+.wl-view > div { height: 100%; display: grid; gap: 16px; }
+
+/* cards */
+.wl-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 16px 18px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 248, 240, .10), rgba(255, 248, 240, .025) 48%, rgba(255, 248, 240, .01)), rgba(20, 15, 13, .26);
+  border: 1px solid rgba(255, 236, 214, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 28px rgba(0, 0, 0, .16); }
+.wl-card::before, .wl-photo::before { content: ""; position: absolute; inset: -1px; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .44), rgba(255, 255, 255, .06) 34%, rgba(255, 255, 255, .03) 66%, rgba(255, 214, 170, .24));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.wl-card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.wl-card-h > span:first-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wl-card-h p { font-size: 12.5px; color: var(--ink-3); }
+.wl-card-h > svg { color: var(--ink-3); }
+.wl-pill { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.wl-pill.is-open { color: var(--water); background: rgba(108, 196, 255, .12); box-shadow: inset 0 0 0 1px rgba(108, 196, 255, .3); }
+.wl-pill.is-closed { color: var(--ink-2); background: var(--s3); box-shadow: inset 0 0 0 1px rgba(255, 238, 220, .14); }
+.wl-pill.is-wet { color: var(--amber); background: var(--amber-soft); box-shadow: inset 0 0 0 1px rgba(255, 184, 102, .3); }
+.wl-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 11px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); background: rgba(255, 248, 240, .07); border: 1px solid rgba(255, 236, 214, .14); }
+.wl-facts { display: flex; flex-direction: column; }
+.wl-facts > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.wl-facts dt { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.wl-facts dd { font-size: 13.5px; color: var(--ink); white-space: nowrap; }
+.wl-big { display: flex; align-items: baseline; gap: 6px; }
+.wl-big .wl-num { font-size: 40px; line-height: 1; }
+.wl-big > span { font-size: 16px; color: var(--ink-2); }
+.wl-big small { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+.wl-ev { display: flex; flex-direction: column; }
+.wl-ev li { display: grid; grid-template-columns: 50px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.wl-ev li:first-child { border-top: 0; }
+.wl-ev time { font-size: 12.5px; color: var(--ink-3); padding-top: 1px; }
+.wl-ev li > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.wl-ev b { font-size: 13.5px; }
+.wl-ev small { font-size: 12px; color: var(--ink-3); }
+.wl-ev li.is-wet b, .wl-ev li.is-wet time { color: var(--amber); }
+.wl-ev li.is-ok time { color: var(--ink); }
+
+/* floor plan */
+.wl-plan { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.wl-plan .wl-floor path { fill: rgba(14, 10, 9, .30); }
+.wl-plan .wl-wall { fill: none; stroke: var(--wall); stroke-width: 5; stroke-linejoin: miter; stroke-linecap: square; }
+.wl-plan .wl-door { stroke: rgba(30, 23, 19, .95); stroke-width: 8; }
+.wl-plan .wl-fx { fill: none; stroke: rgba(233, 225, 214, .26); stroke-width: 1.5; }
+.wl-plan .wl-room { font-family: "Chakra Petch", Geist, sans-serif; font-size: 16px; font-weight: 600; fill: var(--ink); }
+.wl-plan .wl-pipe { fill: none; stroke: var(--water); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(108, 196, 255, .55)); }
+.wl-plan .wl-pipe.is-dry { stroke: var(--dry); filter: none; }
+.wl-plan .wl-flow { fill: none; stroke: #E4F4FF; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 15; opacity: .9; }
+.wl-plan .wl-valve > circle:first-child { fill: #241D18; stroke: var(--water); stroke-width: 3; }
+.wl-plan .wl-valve.is-closed > circle:first-child { stroke: var(--ink-2); }
+.wl-plan .wl-handle rect { fill: var(--water); }
+.wl-plan .wl-valve.is-closed .wl-handle rect { fill: var(--ink); }
+.wl-plan .wl-hub { fill: #241D18; }
+.wl-plan .wl-sens circle:last-child { fill: #241D18; stroke: var(--ink-2); stroke-width: 2.5; }
+.wl-plan .wl-sens-halo { fill: none; }
+.wl-plan .wl-sens.is-wet circle:last-child { fill: var(--amber); stroke: var(--amber); }
+.wl-plan .wl-sens.is-wet .wl-sens-halo { fill: rgba(255, 184, 102, .22); stroke: rgba(255, 184, 102, .6); stroke-width: 1.5; }
+.wl-plan .wl-sens.is-pick:not(.is-wet) circle:last-child { fill: var(--ink); stroke: var(--ink); }
+.wl-plan .wl-sens.is-pick:not(.is-wet) .wl-sens-halo { fill: rgba(247, 243, 238, .14); stroke: rgba(247, 243, 238, .5); stroke-width: 1.5; }
+.wl-plan .wl-tag rect { fill: var(--amber); }
+.wl-plan .wl-tag path { stroke: var(--amber); }
+.wl-plan .wl-tag text { font-size: 13px; font-weight: 700; fill: var(--amber-ink); }
+.wl-plan.is-mini .wl-wall { stroke-width: 8; }
+.wl-plan.is-mini .wl-pipe, .wl-plan.is-mini .wl-fx, .wl-plan.is-mini .wl-valve, .wl-plan.is-mini .wl-door { display: none; }
+.wl-plan.is-mini .wl-sens circle:last-child { r: 14px; }
+.wl-plan.is-mini .wl-sens.is-pick .wl-sens-halo { r: 30px; }
+
+/* Home */
+.wl-home { grid-template-columns: repeat(4, 1fr); grid-template-rows: 474px 1fr; }
+.wl-plan-card { grid-column: 1 / 4; padding-bottom: 14px; }
+.wl-legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink-3); }
+.wl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wl-legend i { width: 14px; height: 4px; border-radius: 2px; }
+.wl-legend .is-flow { background: var(--water); }
+.wl-legend .is-dry { background: var(--dry); }
+.wl-legend .is-wet { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+.wl-plan-card .wl-plan { flex: 1; }
+.wl-valve-card { gap: 10px; }
+.wl-alert { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 11px; font-size: 13.5px; color: var(--amber); background: var(--amber-soft); }
+.wl-alert span { color: var(--ink-2); }
+.wl-alert b { color: var(--amber); }
+.wl-read { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+.wl-read .wl-num { font-size: 60px; line-height: 1; color: var(--water); }
+.wl-valve-card.is-closed .wl-read .wl-num { color: var(--ink); }
+.wl-read span { font-size: 19px; color: var(--ink-2); }
+.wl-read-sub { font-size: 13.5px; color: var(--ink-3); }
+.wl-shut { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 4px; border-radius: 14px; font-size: 17px; font-weight: 600; color: var(--amber-ink); background: var(--amber);
+  box-shadow: 0 10px 24px rgba(255, 184, 102, .22), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.wl-done { display: flex; align-items: center; gap: 12px; height: 56px; margin-top: 4px; padding: 0 16px; border-radius: 14px; background: rgba(255, 248, 240, .09); box-shadow: inset 0 0 0 1px rgba(116, 221, 168, .35); }
+.wl-done svg { color: var(--green); }
+.wl-done > span { display: flex; flex-direction: column; line-height: 1.2; }
+.wl-done b { font-size: 17px; }
+.wl-done i { font-size: 12.5px; color: var(--ink-3); }
+.wl-valve-card .wl-facts { margin-top: auto; }
+.wl-today .wl-mini-bars { flex: 1; display: flex; align-items: flex-end; gap: 3px; min-height: 0; }
+.wl-mini-bars i { flex: 1; height: calc(var(--h, 0) * 100%); min-height: 3px; border-radius: 2px; background: rgba(108, 196, 255, .55); }
+.wl-mini-bars i.is-leak { background: var(--amber); }
+.wl-mini-bars i.is-ahead { height: 3px; background: var(--s3); }
+.wl-sens-list { display: flex; flex-direction: column; }
+.wl-sens-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.wl-sens-list li:first-child { border-top: 0; }
+.wl-sens-list li > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.wl-sens-list b { font-size: 13.5px; }
+.wl-sens-list small { font-size: 12px; color: var(--ink-3); }
+.wl-sens-list em { font-size: 12.5px; color: var(--ink-2); }
+.wl-sens-list em.is-wet { color: var(--amber); font-weight: 600; }
+.wl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); }
+.wl-sens-list li.is-wet .wl-dot { background: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); }
+.wl-cam { padding: 0; overflow: clip; }
+.wl-cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.wl-cam::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 10, 9, .7), rgba(14, 10, 9, 0) 55%); }
+.wl-cam-live, .wl-cam-wet { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 14px; font-size: 12.5px; font-weight: 600; }
+.wl-cam-live { left: 12px; top: 12px; color: var(--ink); background: rgba(18, 14, 12, .72); }
+.wl-cam-wet { left: 12px; bottom: 12px; color: var(--amber-ink); background: var(--amber); }
+
+/* Water */
+.wl-water { grid-template-columns: 1fr 372px; grid-template-rows: 1fr 196px 62px; }
+.wl-use { grid-row: 1; grid-column: 1; gap: 14px; }
+.wl-use-h { display: flex; align-items: flex-start; justify-content: space-between; }
+.wl-use-h > span:first-child { display: flex; flex-direction: column; gap: 3px; }
+.wl-use-h p { font-size: 12.5px; color: var(--ink-3); }
+.wl-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(14, 10, 9, .34); border: 1px solid rgba(255, 236, 214, .14); }
+.wl-seg-b { height: 40px; padding: 0 18px; border-radius: 10px; font-size: 16px; font-weight: 500; color: var(--ink-3); }
+.wl-seg-b[aria-pressed="true"] { color: var(--ink); background: rgba(255, 248, 240, .14); box-shadow: inset 0 0 0 1px rgba(108, 196, 255, .4); }
+.wl-total { display: flex; align-items: baseline; gap: 8px; }
+.wl-total .wl-num { font-size: 72px; line-height: .95; }
+.wl-total > span { font-size: 24px; color: var(--ink-2); }
+.wl-total p { display: flex; flex-direction: column; gap: 3px; margin-left: 16px; }
+.wl-total p b { font-size: 15px; }
+.wl-total p small { font-size: 13px; color: var(--ink-3); }
+.wl-chart { position: relative; flex: 1; min-height: 0; padding: 4px 0 26px 44px; }
+.wl-grid { position: absolute; inset: 4px 0 26px 0; }
+.wl-grid span { position: absolute; left: 0; right: 0; bottom: calc(var(--y) * 100%); font-size: 11.5px; color: var(--ink-3); border-bottom: 1px dashed rgba(255, 238, 220, .08); line-height: 1; padding-bottom: 3px; }
+.wl-bars { position: relative; display: flex; align-items: flex-end; height: 100%; }
+.wl-bars li { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.wl-bars li > i { position: relative; display: block; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #8ED3FF, #4F9FDB); }
+.wl-bars li > span { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.wl-bars.is-hours { gap: 6px; }
+.wl-bars.is-hours li.is-ahead > i { height: 2px; background: var(--s3); }
+.wl-bars li > i > s { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h) * 100%); border-radius: 4px 4px 0 0; background: var(--amber); }
+.wl-bars.is-days { gap: 20px; }
+.wl-bars.is-days li > i { border-radius: 8px 8px 3px 3px; }
+.wl-bars.is-days li > i > b { position: absolute; left: 0; right: 0; top: -24px; text-align: center; font-family: "Geist Mono", monospace; font-weight: 500; font-size: 14px; color: var(--ink-2); }
+.wl-bars.is-days li > span { font-size: 13.5px; }
+.wl-bars.is-days li.is-today > i { background: linear-gradient(180deg, #C9EBFF, #6CC4FF); box-shadow: 0 0 0 2px rgba(108, 196, 255, .25); }
+.wl-bars.is-days li.is-today > i > b, .wl-bars.is-days li.is-today > span { color: var(--ink); font-weight: 600; }
+.wl-rooms { grid-row: 2; grid-column: 1; }
+.wl-room-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.wl-room-list li { display: flex; flex-direction: column; gap: 10px; }
+.wl-room-list li > span { display: flex; align-items: baseline; justify-content: space-between; }
+.wl-room-list li > span b { font-size: 15px; }
+.wl-room-list small { font-size: 12.5px; color: var(--ink-3); }
+.wl-room-list li > i { display: block; height: 10px; border-radius: 5px; background: var(--well); overflow: clip; }
+.wl-room-list li > i > i { display: block; height: 100%; border-radius: 5px; background: rgba(108, 196, 255, .7); }
+.wl-room-list li > b { font-size: 22px; }
+.wl-now { grid-row: 3; grid-column: 1; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 16px; background: rgba(20, 15, 13, .42); border: 1px solid rgba(255, 236, 214, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); font-size: 14px; color: var(--ink-2); }
+.wl-now svg { color: var(--ink-3); }
+.wl-now .wl-num { font-size: 26px; color: var(--ink); }
+.wl-now em { margin-left: 12px; padding-left: 14px; border-left: 1px solid var(--line); color: var(--ink); }
+.wl-now small { margin-left: auto; font-size: 13px; color: var(--amber); }
+.wl-protect { grid-column: 2; grid-row: 1; }
+.wl-protect .wl-ghost { margin-top: auto; }
+.wl-meter { grid-column: 2; grid-row: 2 / 4; }
+
+/* Sensors */
+.wl-sensors { grid-template-columns: 330px 1fr 1fr; grid-template-rows: 501px 1fr; }
+.wl-slist { grid-row: 1 / 3; }
+.wl-srows { display: flex; flex-direction: column; gap: 8px; }
+.wl-srow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 12px; border-radius: 14px; background: rgba(255, 248, 240, .05); border: 1px solid rgba(255, 236, 214, .1); }
+.wl-srow > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wl-srow b { font-size: 15px; }
+.wl-srow small { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl-srow em { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.wl-srow.is-wet em { color: var(--amber); font-weight: 600; }
+.wl-sicon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--s3); color: var(--ink-2); }
+.wl-srow.is-wet .wl-sicon { color: var(--amber); background: var(--amber-soft); }
+.wl-srow[aria-pressed="true"] { background: rgba(255, 248, 240, .12); border-color: rgba(247, 243, 238, .36); box-shadow: 0 0 0 1px rgba(247, 243, 238, .18); }
+.wl-srow.is-wet[aria-pressed="true"] { border-color: rgba(255, 184, 102, .7); box-shadow: 0 0 0 1px rgba(255, 184, 102, .35); }
+.wl-slist .wl-facts { margin-top: auto; }
+.wl-slist-f { display: flex; gap: 8px; }
+.wl-slist-f .wl-ghost { flex: 1; }
+.wl-photo { position: relative; grid-column: 2 / 4; grid-row: 1; border-radius: 18px; overflow: clip; border: 1px solid var(--line); }
+.wl-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wl-ph-name { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; font-size: 13px; color: var(--ink-2); background: rgba(18, 14, 12, .74); }
+.wl-ph-name b { color: var(--ink); margin-right: 4px; }
+.wl-ph-ring { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 2.5px solid var(--ink); box-shadow: 0 0 0 4px rgba(18, 14, 12, .45), inset 0 0 0 4px rgba(18, 14, 12, .3); }
+.wl-photo.is-wet .wl-ph-ring { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255, 184, 102, .25), 0 0 24px rgba(255, 184, 102, .45); }
+.wl-ph-lab { position: absolute; transform: translate(-50%, -78px); }
+.wl-ph-st { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 17px; font-size: 14px; color: var(--ink-2); background: rgba(18, 14, 12, .86); white-space: nowrap; }
+.wl-ph-st b { color: var(--ink); }
+.wl-ph-st.is-wet { color: var(--amber-ink); background: var(--amber); }
+.wl-ph-st.is-wet b { color: var(--amber-ink); }
+.wl-ph-map { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; width: 210px; padding: 10px 10px 8px; border-radius: 14px; background: rgba(18, 14, 12, .86); border: 1px solid var(--line); }
+.wl-ph-map .wl-plan { height: 114px; }
+.wl-ph-map small { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.wl-hist { grid-column: 2; grid-row: 2; }
+.wl-sdetail { grid-column: 3; grid-row: 2; }
+.wl-sdetail .wl-card-h p { line-height: 1.35; }
+.wl-sdetail-f { display: flex; gap: 8px; margin-top: auto; }
+.wl-sdetail-f .wl-ghost { flex: 1; }
+.wl-sdetail .wl-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+
+.wl-cur { position: absolute; z-index: 5; width: 30px; height: 30px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)); pointer-events: none; }
+
+
+/* ——— the live component (source/): views swap in place, the valve closes on the plan, the bars rebuild, the sensor panels crossfade.
+   Only the component reads this file: the canvas shows each state as its own artboard. ——— */
+
+/* small grey text on the glass: the canvas grey reads 4.1 : 1 where the kitchen light shows through; the live app lifts it to AA */
+.wl[data-live] { --ink-3: #B4AAA0; }
+/* where the window and the lamp shine through behind small text: a little more smoke under the sidebar and the top bar,
+   a darker sheet under the leak chip and the Leak protection card; the glass still shows the kitchen */
+.wl[data-live] .wl-side, .wl[data-live] .wl-top { background: rgba(14, 10, 9, .2); }
+.wl[data-live] .wl-chip.is-leak { background: rgba(43, 23, 7, .68); }
+.wl[data-live] .wl-card.wl-protect { background: linear-gradient(160deg, rgba(255, 248, 240, .08), rgba(255, 248, 240, 0) 50%), rgba(20, 15, 13, .46); }
+
+/* views: stacked in the content area; one quick fade per view, the shell stays */
+.wl[data-live] .wl-view { position: relative; }
+.wl[data-live] .wl-view > [data-view] { position: absolute; inset: 16px 20px; height: auto; opacity: 0; visibility: hidden;
+  transition: opacity .16s cubic-bezier(.2, 0, 0, 1), visibility 0s .16s; }
+.wl[data-live] .wl-view > [data-view].is-on { opacity: 1; visibility: visible; transition: opacity .2s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+.wl[data-live] [hidden] { display: none !important; }
+.wl.is-cut *, .wl.is-cut *::before, .wl.is-cut *::after { transition: none !important; }
+.wl.is-cut *:not(.wl-flow), .wl.is-cut *::before, .wl.is-cut *::after { animation: none !important; }
+
+/* header: the leak chip gives way to the valve chip */
+.wl[data-live] [data-chip="closed"], .wl[data-live].is-shut [data-chip="leak"] { display: none; }
+.wl[data-live].is-shut [data-chip="closed"] { display: inline-flex; }
+
+/* Home — the water runs: dashes travel along every pipe that carries water. The run never restarts (a reset keeps its phase):
+   11 periods are exactly the 601 frames of the reel at 60 fps, so the loop meets its own frame 0 */
+@keyframes wl-run { to { stroke-dashoffset: -36; } }
+.wl[data-live] .wl-flow { animation: wl-run 910.606ms linear infinite; transition: opacity .22s cubic-bezier(.2, 0, 0, 1); }
+.wl[data-live] .wl-plan.is-shut .wl-flow { opacity: 0; }
+/* the valve closes: the handle turns a quarter across the pipe, the ring goes from water to metal */
+.wl[data-live] .wl-handle { transform: rotate(0deg); transform-box: fill-box; transform-origin: center; transition: transform .38s cubic-bezier(.2, 0, 0, 1); }
+.wl[data-live] .wl-plan.is-shut .wl-handle { transform: rotate(90deg); }
+.wl[data-live] .wl-handle rect, .wl[data-live] .wl-valve > circle:first-child { transition: fill .3s, stroke .3s; }
+.wl[data-live] .wl-plan.is-shut .wl-handle rect { fill: var(--ink); }
+.wl[data-live] .wl-plan.is-shut .wl-valve > circle:first-child { stroke: var(--ink-2); }
+/* the light after the valve goes out, pipe by pipe away from it; the supply before it keeps its water */
+.wl[data-live] .wl-pipe.is-down { transition: stroke .34s cubic-bezier(.33, 0, .2, 1), filter .34s; }
+.wl[data-live] .wl-plan.is-shut .wl-pipe.is-down { transition-delay: calc(var(--k, 0) * 60ms); }
+.wl[data-live] .wl-plan.is-shut .wl-pipe.is-down { stroke: var(--dry); filter: drop-shadow(0 0 0 rgba(108, 196, 255, 0)); }
+/* the reading and the button: the number counts down (script), the confirmation takes the button's place */
+.wl[data-live] .wl-read .wl-num { transition: color .3s; }
+@keyframes wl-in { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+@keyframes wl-fade { from { opacity: 0; } }
+.wl[data-live] .wl-done:not([hidden]) { animation: wl-in .24s cubic-bezier(.2, 0, 0, 1) both; }
+.wl[data-live] .wl-shut { transition: transform .12s cubic-bezier(.2, 0, 0, 1), filter .12s; }
+.wl[data-live] .wl-shut:active { transform: scale(.98); filter: brightness(.95); }
+.wl[data-live] .wl-ev-new, .wl[data-live].is-shut .wl-ev-old { display: none; }
+.wl[data-live].is-shut .wl-ev-new { display: grid; animation: wl-in .24s .12s cubic-bezier(.2, 0, 0, 1) both; }
+
+/* Water — two bar sets on one axis: the hours fold down from right to left, then the days rise from left to right */
+.wl[data-live] .wl-chart .wl-bars { position: absolute; left: 44px; right: 0; top: 4px; bottom: 26px; height: auto; }
+.wl[data-live] .wl-chart .wl-grid { transition: opacity .2s; }
+.wl[data-live] .wl-bars li > i { transform-origin: 50% 100%; transition: transform .18s cubic-bezier(.2, 0, 0, 1), opacity .14s; }
+.wl[data-live] .wl-bars li > span, .wl[data-live] .wl-bars li > i > b { transition: opacity .16s; }
+.wl[data-live] .wl-bars.is-hours li > i { transition-delay: calc((23 - var(--n, 0)) * 3ms); }
+.wl[data-live] .wl-bars.is-days li > i { transition-delay: calc(40ms + var(--n, 0) * 14ms); }
+.wl[data-live] .wl-use[data-period="24h"] .wl-bars.is-days li > i { transition-delay: calc((6 - var(--n, 0)) * 3ms); }
+.wl[data-live] .wl-use[data-period="24h"] .wl-bars.is-hours li > i { transition-delay: calc(40ms + var(--n, 0) * 4ms); }
+.wl[data-live] .wl-use[data-period="7d"] .wl-bars.is-hours li > i,
+.wl[data-live] .wl-use[data-period="24h"] .wl-bars.is-days li > i { transform: scaleY(0); opacity: 0; }
+.wl[data-live] .wl-use[data-period="7d"] .wl-bars.is-hours li > span,
+.wl[data-live] .wl-use[data-period="24h"] .wl-bars.is-days li > span,
+.wl[data-live] .wl-use[data-period="24h"] .wl-bars.is-days li > i > b,
+.wl[data-live] .wl-use[data-period="7d"] [data-grid="24h"],
+.wl[data-live] .wl-use[data-period="24h"] [data-grid="7d"] { opacity: 0; }
+.wl[data-live] .wl-use[data-period="7d"] .wl-bars.is-days li > i > b { transition: opacity .14s .16s; }
+.wl[data-live] .wl-seg-b { transition: color .18s, background-color .18s, box-shadow .18s; }
+
+/* Sensors — one panel per sensor stacked; the list is the same in all three, so only the photo, its marks and the details change */
+.wl[data-live] .wl-sstack > [data-sensors] { display: grid; gap: 16px; position: absolute; inset: 0; height: auto; opacity: 0; visibility: hidden;
+  transition: opacity .2s cubic-bezier(.2, 0, 0, 1), visibility 0s .2s; }
+.wl[data-live] .wl-sstack > [data-sensors].is-pick { opacity: 1; visibility: inherit; z-index: 1; transition: opacity .2s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+@keyframes wl-ring { from { transform: scale(1.5); opacity: 0; } }
+.wl[data-live] .wl-sstack > .is-pick .wl-ph-ring { animation: wl-ring .3s .08s cubic-bezier(.2, 0, 0, 1) both; }
+.wl[data-live] .wl-sstack > .is-pick .wl-ph-lab { animation: wl-fade .24s .14s cubic-bezier(.2, 0, 0, 1) both; }
+.wl[data-live] .wl-srow { transition: background-color .16s, border-color .16s, box-shadow .16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wl[data-live] *, .wl[data-live] *::before, .wl[data-live] *::after { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; animation-delay: 0s !important; }
+  .wl[data-live] .wl-flow { animation: none; }
+}
