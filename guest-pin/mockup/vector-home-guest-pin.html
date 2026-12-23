@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T94 VECTOR Home — Home, Lock, Access: lock the front door and share a guest PIN</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole home app from ../, in Nocturne type */
+  #stage{background:#120E0C}
+  #stage .wl{position:absolute;left:0;top:0}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T94 VECTOR Home" data-url="veraetogrex-portfolio.github.io/vector-home/guest-pin">
+<section class="wl" aria-label="VECTOR Home · Maple House" data-live data-cfg='{"views": {"home": 1, "lock": 1, "access": 1}, "pin": "4829", "typeAt": [100, 450, 800, 1150]}'><img class="wl-bg" src="../assets/night.jpg" alt="" draggable="false"><div class="wl-tint"></div>
+<div class="wl-shell">
+<aside class="wl-side">
+<div class="wl-brand"><span class="wl-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-6.5 8 6.5"></path><path d="M6.5 9.5V20h11V9.5"></path><rect x="9.5" y="13" width="5" height="4.5" rx="1"></rect><path d="M10.5 13v-1.2a1.5 1.5 0 0 1 3 0V13"></path></svg></span><span><b>VECTOR</b><i>Home</i></span></div>
+<nav class="wl-nav" aria-label="Sections">
+<a class="wl-nav-b" href="#home" data-nav="home" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-6.5 8 6.5"></path><path d="M6 9.5V20h12V9.5"></path></svg><span>Home</span><em></em></a>
+<a class="wl-nav-b" href="#lock" data-nav="lock"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg><span>Lock</span><em></em></a>
+<a class="wl-nav-b" href="#access" data-nav="access"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"></path></svg><span>Access</span><em>2</em></a>
+<a class="wl-nav-b" href="#activity" data-nav="activity"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"></path></svg><span>Activity</span><em>Today</em></a>
+</nav>
+<div class="wl-side-sec">
+<p class="wl-side-h">Quick actions</p>
+<span class="wl-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5"></path><path d="M10 8l-4 4 4 4M6 12h10"></path></svg><span>Leaving home</span></span>
+<span class="wl-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg><span>Good night</span></span>
+</div>
+<div class="wl-side-foot">
+<span class="wl-members"><img src="../assets/nora.jpg" alt="" draggable="false"><img src="../assets/theo.jpg" alt="" draggable="false"><span>2 members · 1 guest</span></span>
+<span class="wl-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg><span>Settings</span></span>
+</div>
+</aside>
+<main class="wl-main">
+<header class="wl-top">
+<span class="wl-house"><span class="wl-house-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-6.5 8 6.5"></path><path d="M6 9.5V20h12V9.5"></path></svg></span><span><b>Maple House</b><i>Flat 3B · 86 m²</i></span></span>
+<span class="wl-chip is-ok" data-chip="ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg><b>Secured</b> · all doors locked</span>
+<span class="wl-chip is-warn" data-chip="warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"></path><path d="M12 14.5v2"></path></svg><b>Unlocked</b> · Front door</span>
+<span class="wl-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search devices and rooms</span></span>
+<span class="wl-weather"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z"></path></svg>1° · Clear</span>
+<span class="wl-time" data-clock="now">Wed, Dec 23 · 20:14</span><span class="wl-time" data-clock="sent">Wed, Dec 23 · 20:15</span>
+<button class="wl-bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><i></i></button>
+<span class="wl-me"><img class="wl-ava" src="../assets/nora.jpg" alt="Nora Lind" draggable="false"><span><b>Nora Lind</b><i>Owner</i></span></span>
+</header>
+<div class="wl-view">
+<div class="wl-sstack" data-view="home">
+<div class="wl-home" data-st="open" data-state="open">
+<article class="wl-card wl-plan-card">
+<header class="wl-card-h"><span><h2>Floor plan</h2><p>Doors and locks · live</p></span>
+<span class="wl-legend"><span><i class="is-ok"></i>Locked</span><span><i class="is-warn"></i>Unlocked</span><span><i class="is-off"></i>Inner door</span></span></header>
+<svg class="wl-plan" viewBox="0 0 760 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="wl-floor"><path d="M10 10H730V410H10Z"></path></g><rect class="wl-fx" x="320" y="150" width="180" height="36" rx="4"></rect><rect class="wl-fx" x="430" y="156" width="40" height="24" rx="6"></rect><rect class="wl-fx" x="560" y="110" width="150" height="54" rx="18"></rect><rect class="wl-fx" x="660" y="26" width="52" height="46" rx="10"></rect><rect class="wl-fx" x="40" y="250" width="150" height="62" rx="12"></rect><rect class="wl-fx" x="200" y="330" width="80" height="62" rx="10"></rect><rect class="wl-fx" x="40" y="60" width="120" height="80" rx="8"></rect><rect class="wl-fx" x="340" y="290" width="120" height="100" rx="8"></rect><rect class="wl-fx" x="540" y="362" width="110" height="30" rx="5"></rect><path class="wl-wall" d="M730 268V410H10V10H730V268"></path><path class="wl-wall" d="M300 10V410"></path><path class="wl-wall" d="M520 10V410"></path><path class="wl-wall" d="M300 205H520"></path><path class="wl-wall" d="M520 180H730"></path><path class="wl-door" d="M300 110L300 150"></path><path class="wl-door" d="M300 300L300 340"></path><path class="wl-door" d="M400 205L440 205"></path><path class="wl-door" d="M520 220L520 262"></path><path class="wl-door" d="M600 180L640 180"></path><g class="wl-front" data-front><path class="wl-leaf" d="M730 268V342"></path><rect class="wl-bolt" x="724" y="300" width="16" height="10" rx="2"></rect><circle class="wl-front-halo" cx="730" cy="305" r="34"></circle></g><text class="wl-room" x="30" y="44">Living room</text><text class="wl-room" x="320" y="44">Kitchen</text><text class="wl-room" x="320" y="240">Bedroom</text><text class="wl-room" x="540" y="44">Bath</text><text class="wl-room" x="540" y="216">Hall</text><g class="wl-tag" data-tag><rect x="572" y="290" width="112" height="30" rx="15"></rect><text x="590" y="310">Unlocked</text></g><text class="wl-door-name" x="572" y="279">Front door</text></svg>
+</article>
+<article class="wl-card wl-lock-card" data-lockcard>
+<header class="wl-card-h"><span><h2>Front door</h2><p>Smart lock · Hall</p></span><span class="wl-pill is-warn" data-lpill>Open bolt</span></header>
+<p class="wl-state is-warn" data-lstate><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"></path><path d="M12 14.5v2"></path></svg><b>Unlocked</b></p>
+<p class="wl-read-sub" data-lsub>Since 19:52 · by Theo</p>
+<button class="wl-act" data-lock><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg>Lock door</button>
+<dl class="wl-facts">
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M4 21h16"></path><circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none"></circle></svg>Door</dt><dd>Closed</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg>Bolt</dt><dd data-lbolt>Retracted</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9v4l2.5 2M10 3h4"></path></svg>Auto-lock</dt><dd>After 5 min · Off</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"></rect><path d="M21 11v3"></path><path d="M6 11v3M9 11v3M12 11v3"></path></svg>Battery</dt><dd><span class="wl-mono">86</span>%</dd></div>
+</dl>
+<div class="wl-guest" data-guest="none"><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Guest · Noor</b><small>Arrives 21:00</small></span><em class="is-none">No access</em></div>
+</article>
+<article class="wl-card wl-act-card">
+<header class="wl-card-h"><span><h2>Tonight</h2><p>Since 17:00</p></span></header>
+<ol class="wl-ev"><li class="is-warn"><time>19:52</time><span><b>Front door unlocked</b><small>Theo · keypad</small></span></li><li class=""><time>19:40</time><span><b>Porch motion</b><small>Camera · 8 s clip</small></span></li><li class=""><time>18:31</time><span><b>Auto-lock</b><small>Front door</small></span></li><li class=""><time>17:05</time><span><b>Parcel at the door</b><small>Porch camera</small></span></li></ol>
+</article>
+<article class="wl-card wl-devs">
+<header class="wl-card-h"><span><h2>Devices</h2><p>12 of 12 online</p></span></header>
+<ul class="wl-dev-list"><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg><span><b>Front door lock</b><small>Hall</small></span><em class="is-warn">Unlocked</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a5.5 5.5 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"></path></svg><span><b>Porch light</b><small>Outside</small></span><em>On · 40%</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"></circle><path d="m9 21 2.5-6 2.5 2.5V21M8 11l3-3 3.5 1.5L17 12M11 8l-1.5 5"></path></svg><span><b>Hall motion</b><small>Hall</small></span><em>Clear</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"></path></svg><span><b>Thermostat</b><small>Living room</small></span><em>21.5°</em></li></ul>
+</article>
+<article class="wl-card wl-climate">
+<header class="wl-card-h"><span><h2>Climate</h2><p>Heating · evening</p></span></header>
+<p class="wl-big"><b class="wl-num">21.5</b><span>°</span></p>
+<dl class="wl-facts"><div><dt>Humidity</dt><dd>44%</dd></div><div><dt>Outside</dt><dd>1°</dd></div></dl>
+</article>
+<article class="wl-card wl-cam">
+<img src="../assets/porch.jpg" alt="" draggable="false">
+<span class="wl-cam-live"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"></rect><path d="m16 11 5-3v8l-5-3"></path></svg>Porch · 20:14</span>
+<span class="wl-cam-tag">Front door</span>
+</article>
+<article class="wl-card wl-who">
+<header class="wl-card-h"><span><h2>Who's home</h2><p>2 of 2 · guest at 21:00</p></span></header>
+<ul class="wl-who-list">
+<li><img src="../assets/nora.jpg" alt="" draggable="false"><span><b>Nora</b><small>18:26</small></span><em>Home</em></li>
+<li><img src="../assets/theo.jpg" alt="" draggable="false"><span><b>Theo</b><small>19:52</small></span><em>Home</em></li>
+<li><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Noor</b><small>Guest</small></span><em class="is-none">21:00</em></li>
+</ul>
+</article>
+
+</div><div class="wl-home" data-st="locked" data-state="locked">
+<article class="wl-card wl-plan-card">
+<header class="wl-card-h"><span><h2>Floor plan</h2><p>Doors and locks · live</p></span>
+<span class="wl-legend"><span><i class="is-ok"></i>Locked</span><span><i class="is-warn"></i>Unlocked</span><span><i class="is-off"></i>Inner door</span></span></header>
+<svg class="wl-plan" viewBox="0 0 760 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="wl-floor"><path d="M10 10H730V410H10Z"></path></g><rect class="wl-fx" x="320" y="150" width="180" height="36" rx="4"></rect><rect class="wl-fx" x="430" y="156" width="40" height="24" rx="6"></rect><rect class="wl-fx" x="560" y="110" width="150" height="54" rx="18"></rect><rect class="wl-fx" x="660" y="26" width="52" height="46" rx="10"></rect><rect class="wl-fx" x="40" y="250" width="150" height="62" rx="12"></rect><rect class="wl-fx" x="200" y="330" width="80" height="62" rx="10"></rect><rect class="wl-fx" x="40" y="60" width="120" height="80" rx="8"></rect><rect class="wl-fx" x="340" y="290" width="120" height="100" rx="8"></rect><rect class="wl-fx" x="540" y="362" width="110" height="30" rx="5"></rect><path class="wl-wall" d="M730 268V410H10V10H730V268"></path><path class="wl-wall" d="M300 10V410"></path><path class="wl-wall" d="M520 10V410"></path><path class="wl-wall" d="M300 205H520"></path><path class="wl-wall" d="M520 180H730"></path><path class="wl-door" d="M300 110L300 150"></path><path class="wl-door" d="M300 300L300 340"></path><path class="wl-door" d="M400 205L440 205"></path><path class="wl-door" d="M520 220L520 262"></path><path class="wl-door" d="M600 180L640 180"></path><g class="wl-front is-locked" data-front><path class="wl-leaf" d="M730 268V342"></path><rect class="wl-bolt" x="740" y="300" width="16" height="10" rx="2"></rect><circle class="wl-front-halo" cx="730" cy="305" r="34"></circle></g><text class="wl-room" x="30" y="44">Living room</text><text class="wl-room" x="320" y="44">Kitchen</text><text class="wl-room" x="320" y="240">Bedroom</text><text class="wl-room" x="540" y="44">Bath</text><text class="wl-room" x="540" y="216">Hall</text><g class="wl-tag is-locked" data-tag><rect x="572" y="290" width="132" height="30" rx="15"></rect><text x="590" y="310">Locked · 20:14</text></g><text class="wl-door-name" x="572" y="279">Front door</text></svg>
+</article>
+<article class="wl-card wl-lock-card is-locked" data-lockcard>
+<header class="wl-card-h"><span><h2>Front door</h2><p>Smart lock · Hall</p></span><span class="wl-pill is-ok" data-lpill>Locked</span></header>
+<p class="wl-state is-ok" data-lstate><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg><b>Locked</b></p>
+<p class="wl-read-sub" data-lsub>Bolt thrown · 20:14</p>
+<div class="wl-done" data-done><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span><b>Locked · 20:14</b><i>by Nora · app</i></span></div>
+<dl class="wl-facts">
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M4 21h16"></path><circle cx="14.5" cy="12.5" r="1" fill="currentColor" stroke="none"></circle></svg>Door</dt><dd>Closed</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg>Bolt</dt><dd data-lbolt>Thrown</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9v4l2.5 2M10 3h4"></path></svg>Auto-lock</dt><dd>After 5 min · Off</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"></rect><path d="M21 11v3"></path><path d="M6 11v3M9 11v3M12 11v3"></path></svg>Battery</dt><dd><span class="wl-mono">86</span>%</dd></div>
+</dl>
+<div class="wl-guest" data-guest="none"><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Guest · Noor</b><small>Arrives 21:00</small></span><em class="is-none">No access</em></div>
+</article>
+<article class="wl-card wl-act-card">
+<header class="wl-card-h"><span><h2>Tonight</h2><p>Since 17:00</p></span></header>
+<ol class="wl-ev"><li class="is-ok"><time>20:14</time><span><b>Front door locked</b><small>Nora · app</small></span></li><li class="is-warn"><time>19:52</time><span><b>Front door unlocked</b><small>Theo · keypad</small></span></li><li class=""><time>19:40</time><span><b>Porch motion</b><small>Camera · 8 s clip</small></span></li><li class=""><time>18:31</time><span><b>Auto-lock</b><small>Front door</small></span></li></ol>
+</article>
+<article class="wl-card wl-devs">
+<header class="wl-card-h"><span><h2>Devices</h2><p>12 of 12 online</p></span></header>
+<ul class="wl-dev-list"><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg><span><b>Front door lock</b><small>Hall</small></span><em class="is-ok">Locked</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a5.5 5.5 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5z"></path></svg><span><b>Porch light</b><small>Outside</small></span><em>On · 40%</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.6"></circle><path d="m9 21 2.5-6 2.5 2.5V21M8 11l3-3 3.5 1.5L17 12M11 8l-1.5 5"></path></svg><span><b>Hall motion</b><small>Hall</small></span><em>Clear</em></li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"></path></svg><span><b>Thermostat</b><small>Living room</small></span><em>21.5°</em></li></ul>
+</article>
+<article class="wl-card wl-climate">
+<header class="wl-card-h"><span><h2>Climate</h2><p>Heating · evening</p></span></header>
+<p class="wl-big"><b class="wl-num">21.5</b><span>°</span></p>
+<dl class="wl-facts"><div><dt>Humidity</dt><dd>44%</dd></div><div><dt>Outside</dt><dd>1°</dd></div></dl>
+</article>
+<article class="wl-card wl-cam">
+<img src="../assets/porch.jpg" alt="" draggable="false">
+<span class="wl-cam-live"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"></rect><path d="m16 11 5-3v8l-5-3"></path></svg>Porch · 20:14</span>
+<span class="wl-cam-tag">Front door</span>
+</article>
+<article class="wl-card wl-who">
+<header class="wl-card-h"><span><h2>Who's home</h2><p>2 of 2 · guest at 21:00</p></span></header>
+<ul class="wl-who-list">
+<li><img src="../assets/nora.jpg" alt="" draggable="false"><span><b>Nora</b><small>18:26</small></span><em>Home</em></li>
+<li><img src="../assets/theo.jpg" alt="" draggable="false"><span><b>Theo</b><small>19:52</small></span><em>Home</em></li>
+<li><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Noor</b><small>Guest</small></span><em class="is-none">21:00</em></li>
+</ul>
+</article>
+
+</div>
+</div>
+<div class="wl-lock" data-view="lock" data-state="idle">
+<figure class="wl-photo" data-photo>
+<img src="../assets/porch.jpg" alt="" draggable="false">
+<span class="wl-ph-name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"></rect><path d="m16 11 5-3v8l-5-3"></path></svg><b>Porch</b> · live 20:14</span>
+<span class="wl-ph-st is-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="M12 14.5v2"></path></svg><b>Locked</b> · 20:14</span>
+</figure>
+<article class="wl-card wl-pad" data-pad>
+<header class="wl-card-h"><span><h2>Door keypad</h2><p>Front door · 4-digit codes</p></span><span class="wl-pill" data-padpill>Idle</span></header>
+<div class="wl-slots" data-slots><span class="wl-slot"></span><span class="wl-slot"></span><span class="wl-slot"></span><span class="wl-slot"></span></div><div class="wl-keys"><span class="wl-key" data-key="1">1</span><span class="wl-key" data-key="2">2</span><span class="wl-key" data-key="3">3</span><span class="wl-key" data-key="4">4</span><span class="wl-key" data-key="5">5</span><span class="wl-key" data-key="6">6</span><span class="wl-key" data-key="7">7</span><span class="wl-key" data-key="8">8</span><span class="wl-key" data-key="9">9</span><span class="wl-key is-fn" data-key="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H9l-5 5 5 5h11z"></path><path d="m12 10 4 4M16 10l-4 4"></path></svg></span><span class="wl-key" data-key="0">0</span><span class="wl-key is-fn" data-key="enter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 10-4 4 4 4"></path><path d="M5 14h11a3 3 0 0 0 3-3V5"></path></svg></span></div>
+<p class="wl-valid" data-valid><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9v4l2.5 2M10 3h4"></path></svg>Valid until 23:00 · Single entry</p>
+</article>
+<article class="wl-card wl-temp" data-temp>
+<header class="wl-card-h"><span><h2>Temporary access</h2><p>Front door only</p></span></header>
+<div class="wl-temp-who"><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Noor Haddad</b><small>Guest · Arrives 21:00</small></span></div>
+<dl class="wl-facts">
+<div><dt>Starts</dt><dd>Now · 20:14</dd></div>
+<div><dt>Ends</dt><dd>Today · 23:00</dd></div>
+<div><dt>Entries</dt><dd>1</dd></div>
+<div><dt>Send by</dt><dd>Message · +44 ••• 218</dd></div>
+<div><dt>Notify me</dt><dd>On entry</dd></div>
+</dl>
+<div class="wl-done" data-pindone hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span><b>PIN 4829 ready</b><i>Valid until 23:00 · Single entry</i></span></div>
+<button class="wl-act" data-create><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create guest PIN</button>
+</article>
+<article class="wl-card wl-hist">
+<header class="wl-card-h"><span><h2>Recent openings</h2><p>Front door · today</p></span></header>
+<ol class="wl-ev"><li class="is-warn"><time>19:52</time><span><b>Unlocked</b><small>Theo · keypad</small></span></li><li class=""><time>18:31</time><span><b>Locked</b><small>Auto-lock · 5 min</small></span></li><li class=""><time>18:26</time><span><b>Unlocked</b><small>Nora · app</small></span></li></ol>
+</article>
+<article class="wl-card wl-mini">
+<header class="wl-card-h"><span><h2>Front door</h2><p>Hall · right wall</p></span><span class="wl-pill is-ok">Locked</span></header>
+<svg class="wl-plan is-mini" viewBox="0 0 760 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="wl-floor"><path d="M10 10H730V410H10Z"></path></g><rect class="wl-fx" x="320" y="150" width="180" height="36" rx="4"></rect><rect class="wl-fx" x="430" y="156" width="40" height="24" rx="6"></rect><rect class="wl-fx" x="560" y="110" width="150" height="54" rx="18"></rect><rect class="wl-fx" x="660" y="26" width="52" height="46" rx="10"></rect><rect class="wl-fx" x="40" y="250" width="150" height="62" rx="12"></rect><rect class="wl-fx" x="200" y="330" width="80" height="62" rx="10"></rect><rect class="wl-fx" x="40" y="60" width="120" height="80" rx="8"></rect><rect class="wl-fx" x="340" y="290" width="120" height="100" rx="8"></rect><rect class="wl-fx" x="540" y="362" width="110" height="30" rx="5"></rect><path class="wl-wall" d="M730 268V410H10V10H730V268"></path><path class="wl-wall" d="M300 10V410"></path><path class="wl-wall" d="M520 10V410"></path><path class="wl-wall" d="M300 205H520"></path><path class="wl-wall" d="M520 180H730"></path><path class="wl-door" d="M300 110L300 150"></path><path class="wl-door" d="M300 300L300 340"></path><path class="wl-door" d="M400 205L440 205"></path><path class="wl-door" d="M520 220L520 262"></path><path class="wl-door" d="M600 180L640 180"></path><g class="wl-front is-locked" data-front><path class="wl-leaf" d="M730 268V342"></path><rect class="wl-bolt" x="740" y="300" width="16" height="10" rx="2"></rect><circle class="wl-front-halo" cx="730" cy="305" r="34"></circle></g></svg>
+</article>
+<article class="wl-card wl-ldetail">
+<header class="wl-card-h"><span><h2>Lock</h2><p>Deadbolt · keypad</p></span></header>
+<dl class="wl-facts">
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"></rect><path d="M21 11v3"></path><path d="M6 11v3M9 11v3M12 11v3"></path></svg>Battery</dt><dd>86% · 7 months</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9v4l2.5 2M10 3h4"></path></svg>Auto-lock</dt><dd>Off</dd></div>
+<div><dt><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"></path></svg>Codes</dt><dd>2 active</dd></div>
+</dl>
+</article>
+
+</div>
+<div class="wl-sstack" data-view="access">
+<div class="wl-access" data-st="ready" data-state="ready">
+<article class="wl-card wl-codes">
+<header class="wl-card-h"><span><h2>Access codes</h2><p>Front door keypad · 3 active · 1 past</p></span><button class="wl-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New code</button></header>
+<ul class="wl-code-list"><li class="wl-code is-guest" data-gcode><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Guest · <span class="wl-mono">4829</span></b><small>Noor Haddad · until 23:00 · 1 entry</small></span><em class="is-ready" data-gst>Ready</em><button class="wl-act is-sm" data-share><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="18.5" r="2.5"></circle><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"></path></svg>Share PIN</button><p class="wl-gstate" data-gcard><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"></path></svg><span><b>Not shared yet</b><small>PIN 4829 works from now</small></span></p></li><li class="wl-code"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg></span><span><b>Family · Always</b><small>Nora, Theo</small></span><span class="wl-mono wl-mask">••••</span><em class="is-ok">Active</em></li><li class="wl-code"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 11 11"></path><path d="M11 11c-3-1-6 1-7 5l-1 5h6c4-1 6-4 5-7z"></path><path d="M7 21l1-4M10 21l.5-3"></path></svg></span><span><b>Cleaner · Tue 10–14</b><small>Ines Roca</small></span><span class="wl-mono wl-mask">••••</span><em class="">Scheduled</em></li><li class="wl-code is-off"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"></path></svg></span><span><b>Dog walker · Mon–Fri 12–13</b><small>Sam Ortiz</small></span><span class="wl-mono wl-mask">••••</span><em>Expired Dec 20</em></li></ul>
+</article>
+<article class="wl-card wl-gcard">
+<header class="wl-card-h"><span><h2>Guest access</h2><p>Noor Haddad</p></span></header>
+<div class="wl-gpin"><span class="wl-mono">4829</span><small>Front door · single entry</small></div>
+<div class="wl-msg"><small>Message · draft</small><p>Hi Noor, the code for the Maple House front door is <b class="wl-mono">4829</b>. It works once, until 23:00.</p></div>
+<dl class="wl-facts">
+<div><dt>Valid</dt><dd>20:14 – 23:00</dd></div>
+<div><dt>Entries left</dt><dd>1 of 1</dd></div>
+<div><dt>Send by</dt><dd>Message</dd></div>
+</dl>
+</article>
+<article class="wl-card wl-mini">
+<header class="wl-card-h"><span><h2>Front door</h2><p>Locked · 20:14</p></span><span class="wl-pill is-ok">Locked</span></header>
+<svg class="wl-plan is-mini" viewBox="0 0 760 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="wl-floor"><path d="M10 10H730V410H10Z"></path></g><rect class="wl-fx" x="320" y="150" width="180" height="36" rx="4"></rect><rect class="wl-fx" x="430" y="156" width="40" height="24" rx="6"></rect><rect class="wl-fx" x="560" y="110" width="150" height="54" rx="18"></rect><rect class="wl-fx" x="660" y="26" width="52" height="46" rx="10"></rect><rect class="wl-fx" x="40" y="250" width="150" height="62" rx="12"></rect><rect class="wl-fx" x="200" y="330" width="80" height="62" rx="10"></rect><rect class="wl-fx" x="40" y="60" width="120" height="80" rx="8"></rect><rect class="wl-fx" x="340" y="290" width="120" height="100" rx="8"></rect><rect class="wl-fx" x="540" y="362" width="110" height="30" rx="5"></rect><path class="wl-wall" d="M730 268V410H10V10H730V268"></path><path class="wl-wall" d="M300 10V410"></path><path class="wl-wall" d="M520 10V410"></path><path class="wl-wall" d="M300 205H520"></path><path class="wl-wall" d="M520 180H730"></path><path class="wl-door" d="M300 110L300 150"></path><path class="wl-door" d="M300 300L300 340"></path><path class="wl-door" d="M400 205L440 205"></path><path class="wl-door" d="M520 220L520 262"></path><path class="wl-door" d="M600 180L640 180"></path><g class="wl-front is-locked" data-front><path class="wl-leaf" d="M730 268V342"></path><rect class="wl-bolt" x="740" y="300" width="16" height="10" rx="2"></rect><circle class="wl-front-halo" cx="730" cy="305" r="34"></circle></g></svg>
+</article>
+<article class="wl-card wl-log">
+<header class="wl-card-h"><span><h2>Access log</h2><p>Today</p></span></header>
+<ol class="wl-ev"><li class=""><time>20:14</time><span><b>Guest PIN created</b><small>Nora · 1 entry</small></span></li><li class="is-ok"><time>20:14</time><span><b>Front door locked</b><small>Nora · app</small></span></li><li class="is-warn"><time>19:52</time><span><b>Front door unlocked</b><small>Theo · keypad</small></span></li></ol>
+</article>
+<article class="wl-card wl-rules">
+<header class="wl-card-h"><span><h2>Rules</h2><p>For every guest code</p></span></header>
+<dl class="wl-facts">
+<div><dt>Notify me</dt><dd>On first entry</dd></div>
+<div><dt>Relock</dt><dd>After 30 s</dd></div>
+<div><dt>Porch light</dt><dd>On at entry</dd></div>
+</dl>
+</article>
+
+
+</div><div class="wl-access" data-st="sent" data-state="sent">
+<article class="wl-card wl-codes">
+<header class="wl-card-h"><span><h2>Access codes</h2><p>Front door keypad · 3 active · 1 past</p></span><button class="wl-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New code</button></header>
+<ul class="wl-code-list"><li class="wl-code is-guest is-sent" data-gcode><img src="../assets/noor.jpg" alt="" draggable="false"><span><b>Guest · <span class="wl-mono">4829</span></b><small>Noor Haddad · until 23:00 · 1 entry</small></span><em class="is-ok" data-gst><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Sent · 20:15</em><button class="wl-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"></path><path d="m21 3-7 18-4-7-7-4z"></path></svg>Resend</button><p class="wl-gstate is-ok" data-gcard><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span><b>Guest access active</b><small>Until 23:00 · 1 entry</small></span></p></li><li class="wl-code"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg></span><span><b>Family · Always</b><small>Nora, Theo</small></span><span class="wl-mono wl-mask">••••</span><em class="is-ok">Active</em></li><li class="wl-code"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 11 11"></path><path d="M11 11c-3-1-6 1-7 5l-1 5h6c4-1 6-4 5-7z"></path><path d="M7 21l1-4M10 21l.5-3"></path></svg></span><span><b>Cleaner · Tue 10–14</b><small>Ines Roca</small></span><span class="wl-mono wl-mask">••••</span><em class="">Scheduled</em></li><li class="wl-code is-off"><span class="wl-cicon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"></path></svg></span><span><b>Dog walker · Mon–Fri 12–13</b><small>Sam Ortiz</small></span><span class="wl-mono wl-mask">••••</span><em>Expired Dec 20</em></li></ul>
+</article>
+<article class="wl-card wl-gcard is-sent">
+<header class="wl-card-h"><span><h2>Guest access</h2><p>Noor Haddad</p></span></header>
+<div class="wl-gpin"><span class="wl-mono">4829</span><small>Front door · single entry</small></div>
+<div class="wl-msg is-sent"><small>Message · sent 20:15</small><p>Hi Noor, the code for the Maple House front door is <b class="wl-mono">4829</b>. It works once, until 23:00.</p></div>
+<dl class="wl-facts">
+<div><dt>Valid</dt><dd>20:14 – 23:00</dd></div>
+<div><dt>Entries left</dt><dd>1 of 1</dd></div>
+<div><dt>Send by</dt><dd>Message</dd></div>
+</dl>
+</article>
+<article class="wl-card wl-mini">
+<header class="wl-card-h"><span><h2>Front door</h2><p>Locked · 20:14</p></span><span class="wl-pill is-ok">Locked</span></header>
+<svg class="wl-plan is-mini" viewBox="0 0 760 420" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g class="wl-floor"><path d="M10 10H730V410H10Z"></path></g><rect class="wl-fx" x="320" y="150" width="180" height="36" rx="4"></rect><rect class="wl-fx" x="430" y="156" width="40" height="24" rx="6"></rect><rect class="wl-fx" x="560" y="110" width="150" height="54" rx="18"></rect><rect class="wl-fx" x="660" y="26" width="52" height="46" rx="10"></rect><rect class="wl-fx" x="40" y="250" width="150" height="62" rx="12"></rect><rect class="wl-fx" x="200" y="330" width="80" height="62" rx="10"></rect><rect class="wl-fx" x="40" y="60" width="120" height="80" rx="8"></rect><rect class="wl-fx" x="340" y="290" width="120" height="100" rx="8"></rect><rect class="wl-fx" x="540" y="362" width="110" height="30" rx="5"></rect><path class="wl-wall" d="M730 268V410H10V10H730V268"></path><path class="wl-wall" d="M300 10V410"></path><path class="wl-wall" d="M520 10V410"></path><path class="wl-wall" d="M300 205H520"></path><path class="wl-wall" d="M520 180H730"></path><path class="wl-door" d="M300 110L300 150"></path><path class="wl-door" d="M300 300L300 340"></path><path class="wl-door" d="M400 205L440 205"></path><path class="wl-door" d="M520 220L520 262"></path><path class="wl-door" d="M600 180L640 180"></path><g class="wl-front is-locked" data-front><path class="wl-leaf" d="M730 268V342"></path><rect class="wl-bolt" x="740" y="300" width="16" height="10" rx="2"></rect><circle class="wl-front-halo" cx="730" cy="305" r="34"></circle></g></svg>
+</article>
+<article class="wl-card wl-log">
+<header class="wl-card-h"><span><h2>Access log</h2><p>Today</p></span></header>
+<ol class="wl-ev"><li class="is-ok"><time>20:15</time><span><b>PIN sent to Noor</b><small>Message · +44 ••• 218</small></span></li><li class=""><time>20:14</time><span><b>Guest PIN created</b><small>Nora · 1 entry</small></span></li><li class="is-ok"><time>20:14</time><span><b>Front door locked</b><small>Nora · app</small></span></li></ol>
+</article>
+<article class="wl-card wl-rules">
+<header class="wl-card-h"><span><h2>Rules</h2><p>For every guest code</p></span></header>
+<dl class="wl-facts">
+<div><dt>Notify me</dt><dd>On first entry</dd></div>
+<div><dt>Relock</dt><dd>After 30 s</dd></div>
+<div><dt>Porch light</dt><dd>On at entry</dd></div>
+</dl>
+</article>
+<div class="wl-toast" data-toast><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span><b>PIN 4829 active</b><small>Expires 23:00 · sent to Noor</small></span></div>
+
+</div>
+</div>
+</div>
+</main>
+</div>
+</section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+// T94 VECTOR Home — the demo of the reel stage (T94GuestPin.html), on the brief's cut sheet:
+// Home: Lock door 88 (the bolt thrown, the door green, Locked · 20:14 by 120), Lock 229 (nav click 222), Create guest PIN 265 (4 8 2 9 one by one by 335),
+// Access 406 (nav click 399), Share PIN 441 (Sent, Guest access active and the toast by 458), Home 583 — the demo resets silently on that cut;
+// the hand is out by 618, frames 618–635 equal frame 0. A click lands 70 ms before its frame. Camera keys live in _reels/T94/reel.json.
+const app = document.querySelector('.wl').wl;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 600];   // the hand comes in from the right edge: frame 0 and the loop have no cursor in view
+const F = f => Math.round(f * 1000 / 60);
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0
+    const left = f => Math.max(16, F(f) - (performance.now() - t0));
+    const to = async (target, f1, arc = .05) => s.move(typeof target === 'string' ? at(target) : target, Math.max(60, left(f1)), { arc });
+    const click = async (target, f, arc = .06) => { await to(target, f - 4.2, arc); await s.click(null, { hold: 70 }); };
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(18));                                                      // the hand heads for Lock door from 0.3 s (prototype review)
+    // Home: the front door is open, the guest has no access
+    await click(at('[data-lock]', 40, 4), 88, .06);                                 // frame 88: the bolt thrown, the door green
+    await to(at('[data-st="locked"] [data-done]', 120, 44), 114, .03);              // down and right, off Locked and the guest row's left
+    await to(at('[data-st="locked"] [data-done]', 126, 48), 196, .03);
+    await click('[data-nav="lock"]', 222, .05);                                     // frame 222: Lock — the whole screen at 229
+    // Lock: the guest PIN on the door keypad
+    await to(at('[data-create]', 60, 10), 252, .05);
+    await click(at('[data-create]', 50, 4), 265, .02);                              // frame 265: 4 8 2 9, one digit at a time
+    await to(at('[data-create]', 120, 50), 288, .03);                               // down and right, off the keypad and PIN ready
+    await to(at('[data-create]', 126, 54), 378, .03);
+    await click('[data-nav="access"]', 399, .05);                                   // frame 399: Access — the whole screen at 406
+    // Access: share the PIN with Noor
+    await to(at('[data-share]', 30, 12), 430, .05);
+    await click(at('[data-share]', 24, 4), 441, .02);                               // frame 441: Sent, Guest access active, the toast
+    await to(at('[data-share]', 70, 120), 466, .03);                                // down and right, below the guest row
+    await to(at('[data-share]', 76, 126), 560, .03);
+    await click('[data-nav="home"]', 583, .05);                                     // frame 583: Home — the cut resets the demo to frame 0
+    app.reset();
+    await to(OUT_IN, 615, .04);                                                     // out before the loop
+    s.cursor.hide();
+    await s.until(t0, F(618));
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(636));
+  },
+});
+</script>
+</body>
+</html>
